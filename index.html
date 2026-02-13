@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>合成大西瓜</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>🍉 合成大西瓜</h1>
+            <div class="score-board">
+                <div class="score-item">
+                    <span class="label">得分：</span>
+                    <span class="value" id="score">0</span>
+                </div>
+                <div class="score-item">
+                    <span class="label">最高分：</span>
+                    <span class="value" id="highScore">0</span>
+                </div>
+            </div>
+            <div class="controls">
+                <button id="startBtn" class="btn btn-start">开始游戏</button>
+                <button id="restartBtn" class="btn btn-restart" style="display: none;">重新开始</button>
+            </div>
+        </div>
+        
+        <div class="game-area">
+            <button id="bgmBtn" style="position: absolute; top: 10px; left: 10px; background: rgba(255,255,255,0.8); border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 20px; cursor: pointer; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.3);" onclick="toggleBGM()">🎵</button>
+            <canvas id="gameCanvas"></canvas>
+            <div class="warning-line"></div>
+            <div class="game-over" id="gameOver" style="display: none;">
+                <h2>游戏结束！</h2>
+                <p>最终得分：<span id="finalScore">0</span></p>
+                <button class="btn btn-restart" onclick="endGame(); startGame();">再来一局</button>
+            </div>
+        </div>
+        
+        <div class="next-fruit">
+            <div class="label">下一个：</div>
+            <canvas id="nextCanvas"></canvas>
+        </div>
+        
+        <div class="instructions">
+            <h3>游戏说明</h3>
+            <ul>
+                <li>点击右上角可实现BGM的开关</li>
+                <li>移动鼠标选择水果下落位置，点击让水果下落</li>
+                <li>相同水果接触后会自动合成更大的水果</li>
+                <li>合成顺序：葡萄→樱桃→橘子→柠檬→猕猴桃→番茄→桃子→菠萝→椰子→半个西瓜→大西瓜</li>
+                <li>水果高度超过警戒线时游戏结束</li>
+            </ul>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
+
+
+
